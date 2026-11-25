@@ -1,20 +1,11 @@
 {
+  "extends": "@openspace/shared-configs/tsconfig.json",
+
   "compilerOptions": {
-    "target": "es2022",
     "lib": ["ES2023", "DOM"],
     "rootDir": "./src",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
     "types": ["node"],
-    "allowUnreachableCode": false,
-    "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "verbatimModuleSyntax": false
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "rollup.config.ts", "webpack.config.js"]

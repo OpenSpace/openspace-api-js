@@ -1,4 +1,3 @@
-import { Topic } from './topic';
 import { JsonValue } from './types/generated';
 import {
   AssetData,
@@ -11,8 +10,8 @@ import { OpenSpaceLibrary } from './types/generated/openspacelualibrary';
 import {
   ISocket,
   NarrowedGetPropertyTopicData,
-  NarrowedSubscriptionTopicData,
   NarrowedSubscriptionTopic,
+  NarrowedSubscriptionTopicData,
   OpenSpaceData,
   PropertyMetaData,
   PropertyTypes,
@@ -22,6 +21,7 @@ import {
   TopicMessage,
   TopicPayload
 } from './types/types';
+import { Topic } from './topic';
 
 type TopicID = number;
 
@@ -153,7 +153,7 @@ export class OpenSpaceApi {
         while (true) {
           yield await promise();
         }
-      } catch (e) {
+      } catch {
         return;
       }
     })();
@@ -187,7 +187,7 @@ export class OpenSpaceApi {
     try {
       return await topic.next();
     } catch (e) {
-      throw new Error(`Authentication error: ${e}\n`);
+      throw new Error(`Authentication error: ${e}\n`, { cause: e });
     } finally {
       topic.cancel();
     }
@@ -236,7 +236,7 @@ export class OpenSpaceApi {
       }
       return data as NarrowedGetPropertyTopicData<T>;
     } catch (e) {
-      throw new Error(`Error getting property. ${e}\n`);
+      throw new Error(`Error getting property. ${e}\n`, { cause: e });
     } finally {
       topic.cancel();
     }
@@ -264,7 +264,7 @@ export class OpenSpaceApi {
     try {
       return await topic.next();
     } catch (e) {
-      throw new Error(`Error getting documentation: ${e}\n`);
+      throw new Error(`Error getting documentation: ${e}\n`, { cause: e });
     } finally {
       topic.cancel();
     }
@@ -375,7 +375,7 @@ export class OpenSpaceApi {
       const response = await topic.next();
       return response;
     } catch (e) {
-      throw new Error(`Error executing lua script: ${e}\n`);
+      throw new Error(`Error executing lua script: ${e}\n`, { cause: e });
     } finally {
       topic.cancel();
     }
@@ -429,7 +429,7 @@ export class OpenSpaceApi {
       const response = await topic.next();
       return response;
     } catch (e) {
-      throw new Error(`Error executing lua function: ${e}\n`);
+      throw new Error(`Error executing lua function: ${e}\n`, { cause: e });
     } finally {
       topic.cancel();
     }
@@ -459,7 +459,7 @@ export class OpenSpaceApi {
           }
           return null;
         } catch (e) {
-          throw new Error(`Lua execution error: ${e}\n`);
+          throw new Error(`Lua execution error: ${e}\n`, { cause: e });
         }
       };
     };
@@ -468,7 +468,7 @@ export class OpenSpaceApi {
     try {
       documentation = await this.getDocumentation('lua');
     } catch (e) {
-      throw new Error(`Failed to get documentation: ${e}\n`);
+      throw new Error(`Failed to get documentation: ${e}\n`, { cause: e });
     }
     const jsLibrary: JsLibrary = {};
 

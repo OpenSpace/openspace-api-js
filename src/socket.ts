@@ -1,5 +1,6 @@
-import { ISocket } from './types/types';
 import net from 'net';
+
+import { ISocket } from './types/types';
 
 export class Socket implements ISocket {
   constructor(address: string, port: number) {
@@ -32,7 +33,7 @@ export class Socket implements ISocket {
       this._inBuffer += data.toString();
       let firstNewline = this._inBuffer.indexOf('\n');
       while (firstNewline !== -1) {
-        let message = this._inBuffer.substring(0, firstNewline);
+        const message = this._inBuffer.substring(0, firstNewline);
         this._inBuffer = this._inBuffer.substring(firstNewline + 1);
         this._onMessage(message);
         firstNewline = this._inBuffer.indexOf('\n');
